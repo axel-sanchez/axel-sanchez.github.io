@@ -144,6 +144,10 @@ window.CV_DATA = {
       tags: [
         "Kotlin",
         "Android",
+        "Jetpack Compose",
+        "Gradle",
+        "Unit Testing",
+        "Firebase",
         "React Native",
         "WebRTC",
         "WebSockets",
@@ -233,7 +237,7 @@ window.CV_DATA = {
       duration: "1 año 3 meses",
       place: "Córdoba, Argentina",
       summary: "",
-      tags: ["Kotlin", "Android"],
+      tags: ["Kotlin", "Android", "Gradle"],
       groups: [
         {
           title: "",
@@ -252,7 +256,7 @@ window.CV_DATA = {
       duration: "2 años 2 meses",
       place: "Córdoba, Argentina",
       summary: "",
-      tags: ["Kotlin", "Android"],
+      tags: ["Kotlin", "Android", "Gradle"],
       groups: [
         {
           title: "",
@@ -271,7 +275,7 @@ window.CV_DATA = {
       duration: "2 años 1 mes",
       place: "Córdoba, Argentina",
       summary: "",
-      tags: ["Android", "Node.js", "Firebase", "Google Cloud Functions"],
+      tags: ["Kotlin", "Android", "Gradle", "CameraX", "Node.js", "Firebase", "Google Cloud Functions"],
       groups: [
         {
           title: "",
