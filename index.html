@@ -84,9 +84,24 @@
     <!-- EXPERIENCIA -->
     <section id="experiencia" class="section">
       <div class="head reveal"><span class="idx">02</span><h2>Experiencia profesional</h2></div>
-      <p class="sub reveal">Tocá una tarjeta para ver el detalle. Filtrá por tecnología para ver dónde la usé.</p>
+      <p class="sub reveal">Cada empresa es un planeta que orbita a mi alrededor: cuanto más afuera, más reciente; cuanto más grande, más tiempo estuve. Tocá uno para ver la misión.</p>
       <div class="filters reveal" id="filters" role="group" aria-label="Filtrar por tecnología"></div>
-      <ol class="timeline" id="timeline"></ol>
+      <div class="galaxy reveal">
+        <div class="sys-col">
+          <div class="system" id="system" tabindex="0" aria-label="Mapa orbital de mi experiencia. Usá las flechas para cambiar de misión.">
+            <div class="orbits" id="orbits"></div>
+            <div class="sun" aria-hidden="true">
+              <span id="sunInit">AS</span><img id="sunImg" alt="" hidden>
+            </div>
+          </div>
+          <div class="sys-ctrl">
+            <button class="btn small" id="tourBtn" type="button">🚀 Recorrido automático</button>
+            <button class="btn small ghost" id="pauseBtn" type="button">⏸ Pausar órbitas</button>
+          </div>
+          <div class="stepper" id="stepper" aria-label="Línea de tiempo"></div>
+        </div>
+        <article class="mission" id="mission" aria-live="polite"></article>
+      </div>
       <div class="edu reveal">
         <h3>Educación</h3>
         <div id="edu"></div>

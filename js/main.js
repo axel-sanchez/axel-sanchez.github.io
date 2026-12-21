@@ -109,77 +109,155 @@
     })(t0);
   }
 
-  /* ---------- Línea de tiempo ---------- */
-  const tl = $('#timeline');
-  const fill = el('div', 'fill');
-  tl.appendChild(fill);
+  /* ---------- Sistema de misiones (experiencia) ---------- */
+  // Órbita interna = trabajo más antiguo; la externa = el más reciente.
+  const jobs = [...D.experience].reverse();
+  const orbitsEl = $('#orbits');
+  const sysEl = $('#system');
+  const mission = $('#mission');
+  const stepper = $('#stepper');
+  const diam = [36, 52, 68, 83, 98];
+  let sel = jobs.length - 1;
   let activeTag = null;
+  let tour = null;
 
-  D.experience.forEach((j, idx) => {
-    const li = el('li', 'job reveal');
-    li.dataset.tags = j.tags.join('|');
-    const card = el('button', 'job-card');
-    card.type = 'button';
-    card.setAttribute('aria-expanded', 'false');
-    const bodyId = 'job-' + j.id;
-    card.setAttribute('aria-controls', bodyId);
+  // Sol = foto
+  const sunImg = $('#sunImg');
+  sunImg.addEventListener('load', () => { sunImg.hidden = false; $('#sunInit').hidden = true; });
+  sunImg.src = D.photo;
+  $('#sunInit').textContent = D.initials;
 
-    const top = el('div', 'job-top');
-    const left = el('div');
-    const role = el('div', 'job-role');
-    role.append(j.role + ' — ', el('span', 'job-company', j.company));
-    left.append(role, el('div', 'job-meta', `${j.period} · ${j.place}`));
-    top.append(left, el('span', 'badge', j.duration));
-    card.appendChild(top);
-    if (j.summary) card.appendChild(el('p', 'job-sum', j.summary));
+  const planets = jobs.map((j, i) => {
+    const orbit = el('div', 'orbit');
+    orbit.style.setProperty('--d', diam[i] + '%');
+    orbit.style.setProperty('--t', 38 + i * 15 + 's');
+    orbit.style.setProperty('--a', [205, 40, 290, 130, 335][i % 5] + 'deg');
+    const p = el('button', 'planet');
+    p.type = 'button';
+    p.style.setProperty('--c', j.color);
+    p.style.setProperty('--k', (7 + j.months * 0.14).toFixed(2));
+    p.setAttribute('aria-label', `${j.company}, ${j.period}`);
+    const core = el('span', 'p-core', j.short);
+    const name = el('span', 'p-name', j.company);
+    p.append(core, name);
+    p.addEventListener('click', () => { stopTour(); select(i); });
+    orbit.appendChild(p);
+    orbitsEl.appendChild(orbit);
+    return { orbit, p, j };
+  });
+
+  // Stepper cronológico
+  const steps = jobs.map((j, i) => {
+    const b = el('button', 'step');
+    b.type = 'button';
+    b.style.setProperty('--c', j.color);
+    const yr = j.period.match(/\d{4}/)[0];
+    b.append(el('i'), el('b', '', yr), el('span', '', j.company));
+    b.addEventListener('click', () => { stopTour(); select(i); });
+    stepper.appendChild(b);
+    return b;
+  });
+
+  function select(i) {
+    sel = (i + jobs.length) % jobs.length;
+    const j = jobs[sel];
+    planets.forEach((o, k) => {
+      o.orbit.classList.toggle('on', k === sel);
+      o.p.classList.toggle('on', k === sel);
+      o.p.setAttribute('aria-pressed', k === sel);
+    });
+    steps.forEach((s, k) => {
+      s.classList.toggle('on', k === sel);
+      s.classList.toggle('past', k < sel);
+    });
+    stepper.style.setProperty('--prog', (sel / (jobs.length - 1)) * 100 + '%');
+    sysEl.style.setProperty('--sel', j.color);
+    renderMission(j);
+  }
+
+  function renderMission(j) {
+    mission.style.setProperty('--c', j.color);
+    mission.replaceChildren();
+    const nav = el('div', 'm-nav');
+    const prev = el('button', 'm-btn', '‹'), next = el('button', 'm-btn', '›');
+    prev.type = next.type = 'button';
+    prev.setAttribute('aria-label', 'Misión anterior');
+    next.setAttribute('aria-label', 'Misión siguiente');
+    prev.addEventListener('click', () => { stopTour(); select(sel - 1); });
+    next.addEventListener('click', () => { stopTour(); select(sel + 1); });
+    nav.append(el('span', 'm-chip', `MISIÓN ${String(sel + 1).padStart(2, '0')} / ${String(jobs.length).padStart(2, '0')}`), el('span', 'm-sp'), prev, next);
+
+    const h = el('h3', 'm-title');
+    h.append(j.role + ' — ', el('span', '', j.company));
+    const meta = el('div', 'm-meta');
+    meta.append(el('span', '', j.period), el('span', 'badge', j.duration), el('span', '', j.place));
+    mission.append(nav, h, meta);
+    if (j.summary) mission.appendChild(el('p', 'm-sum', j.summary));
 
     const tags = el('div', 'tags');
     j.tags.forEach(t => {
-      const s = el('span', 'tag', t);
+      const s = el('span', 'tag' + (activeTag === t ? ' hit' : ''), t);
       s.dataset.tag = t;
       tags.appendChild(s);
     });
-    card.appendChild(tags);
-    const more = el('span', 'more');
-    more.append('Ver detalle ', el('i', '', '▾'));
-    card.appendChild(more);
+    mission.appendChild(tags);
 
-    const body = el('div', 'job-body');
-    body.id = bodyId;
-    const inner = el('div');
-    j.groups.forEach(g => {
-      const grp = el('div', 'group');
-      if (g.title) grp.appendChild(el('h4', '', g.title));
+    const gs = el('div', 'm-groups');
+    j.groups.forEach((g, gi) => {
+      const d = el('details', 'm-group');
+      if (gi === 0 || !g.title) d.open = true;
+      const sm = el('summary', '', g.title || 'Logros');
+      d.appendChild(sm);
       const ul = el('ul');
-      g.items.forEach(i => ul.appendChild(el('li', '', i)));
-      grp.appendChild(ul);
-      inner.appendChild(grp);
+      g.items.forEach(it => ul.appendChild(el('li', '', it)));
+      d.appendChild(ul);
+      gs.appendChild(d);
     });
-    body.appendChild(inner);
-    card.appendChild(body);
+    mission.appendChild(gs);
+    mission.classList.remove('swap');
+    void mission.offsetWidth;
+    mission.classList.add('swap');
+  }
 
-    card.addEventListener('click', () => {
-      const open = li.classList.toggle('open');
-      card.setAttribute('aria-expanded', open);
-      more.firstChild.textContent = open ? 'Ocultar ' : 'Ver detalle ';
-    });
-    li.appendChild(card);
-    tl.appendChild(li);
-    if (idx === 0) card.click(); // el trabajo más reciente arranca abierto
+  // Controles: pausar órbitas / recorrido automático
+  const pauseBtn = $('#pauseBtn'), tourBtn = $('#tourBtn');
+  pauseBtn.addEventListener('click', () => {
+    const p = sysEl.classList.toggle('paused');
+    pauseBtn.textContent = p ? '▶ Reanudar órbitas' : '⏸ Pausar órbitas';
+  });
+  function stopTour() {
+    if (!tour) return;
+    clearInterval(tour); tour = null;
+    tourBtn.textContent = '🚀 Recorrido automático';
+  }
+  tourBtn.addEventListener('click', () => {
+    if (tour) return stopTour();
+    tourBtn.textContent = '■ Detener recorrido';
+    select(0);
+    tour = setInterval(() => {
+      if (sel >= jobs.length - 1) return stopTour();
+      select(sel + 1);
+    }, 4200);
+  });
+  sysEl.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { stopTour(); select(sel + 1); }
+    if (e.key === 'ArrowLeft') { stopTour(); select(sel - 1); }
   });
 
-  // Filtros por tecnología
+  // Filtros por tecnología: resaltan planetas
   const filters = $('#filters');
   const allTags = [...new Set(D.experience.flatMap(j => j.tags))];
   function setFilter(tag) {
     activeTag = tag;
     filters.querySelectorAll('.chip').forEach(c =>
       c.classList.toggle('on', (c.dataset.tag || null) === tag));
-    tl.querySelectorAll('.job').forEach(j => {
-      const has = !tag || j.dataset.tags.split('|').includes(tag);
-      j.classList.toggle('dim', !has);
-      j.querySelectorAll('.tag').forEach(t => t.classList.toggle('hit', !!tag && t.dataset.tag === tag));
+    planets.forEach(o => {
+      const has = !tag || o.j.tags.includes(tag);
+      o.p.classList.toggle('dim', !has);
+      o.p.classList.toggle('hit', !!tag && has);
     });
+    steps.forEach((s, k) => s.classList.toggle('dim', !!tag && !jobs[k].tags.includes(tag)));
+    mission.querySelectorAll('.tag').forEach(t => t.classList.toggle('hit', !!tag && t.dataset.tag === tag));
   }
   const all = el('button', 'chip on', 'Todo');
   all.type = 'button';
@@ -192,6 +270,7 @@
     c.addEventListener('click', () => setFilter(activeTag === t ? null : t));
     filters.appendChild(c);
   });
+  select(sel);
 
   // Educación
   D.education.forEach(e => {
@@ -199,18 +278,6 @@
     c.append(el('b', '', e.title), el('span', '', e.school), el('em', '', e.period));
     $('#edu').appendChild(c);
   });
-
-  // Progreso de la línea
-  function updateTimeline() {
-    const r = tl.getBoundingClientRect();
-    const vh = innerHeight;
-    const h = Math.max(0, Math.min(r.height - 16, vh * .6 - r.top));
-    fill.style.height = h + 'px';
-    tl.querySelectorAll('.job').forEach(j => {
-      const b = j.getBoundingClientRect();
-      j.classList.toggle('seen', b.top < vh * .6);
-    });
-  }
 
   /* ---------- Skills ---------- */
   const tabs = $('#skillTabs'), panel = $('#skillPanel');
@@ -338,7 +405,6 @@
       a.classList.toggle('active', i === cur);
       if (i === cur && innerWidth < 760) a.scrollIntoView({ inline: 'center', block: 'nearest' });
     });
-    updateTimeline();
   }
   let ticking = false;
   addEventListener('scroll', () => {
