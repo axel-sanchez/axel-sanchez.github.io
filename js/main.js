@@ -111,12 +111,7 @@
 
   /* ---------- Teléfono Android: cada experiencia es una app ---------- */
   const jobs = [...D.experience].reverse(); // cronológico
-  const eduApp = {
-    id: 'edu', edu: true, color: '#9b7bff', short: 'UTN', label: 'Educación',
-    company: 'Educación', role: D.education[0].title,
-    tags: [],
-  };
-  const apps = [...jobs, eduApp];
+  const apps = jobs;
   const phone = $('#phone'), screen = $('#pScreen'), home = $('#home'), appEl = $('#app');
   const grid = $('#appGrid'), list = $('#pList'), tourBtn = $('#tourBtn');
   const opened = new Set();
@@ -243,13 +238,7 @@
     bar.append(back, ic, tt);
 
     const body = el('div', 'app-body');
-    if (a.edu) {
-      D.education.forEach(e => {
-        const c = el('div', 'edu-card');
-        c.append(el('b', '', e.title), el('span', '', e.school), el('em', '', e.period));
-        body.appendChild(c);
-      });
-    } else {
+    {
       const meta = el('div', 'a-meta');
       meta.append(el('span', 'badge', a.duration), el('span', '', a.period), el('span', '', a.place));
       body.appendChild(meta);
