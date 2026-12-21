@@ -17,6 +17,8 @@ window.CV_DATA = {
   ],
   location: "Córdoba, Argentina",
   email: "axelsan97@hotmail.com",
+  phoneLabel: "351 78 98 406",
+  whatsapp: "5493517898406", // +54 9 351 7898406 (formato wa.me: país + 9 + área + número)
   linkedin: "https://www.linkedin.com/in/axel-sanchez-b812961a4",
   linkedinLabel: "linkedin.com/in/axel-sanchez-b812961a4",
   cvPdf: "assets/Axel_Sanchez_CV.pdf",

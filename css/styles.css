@@ -286,7 +286,7 @@ h1{font-size:clamp(38px,6.6vw,74px);line-height:1.05;letter-spacing:-.035em;font
 }
 
 /* ===== CONTACTO: LLAMADA ENTRANTE ===== */
-.contact-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center}
+.contact-wrap{display:flex;justify-content:center}
 .contact-wrap .contact-grid{grid-template-columns:1fr;gap:14px;max-width:460px}
 .call-phone{width:min(300px,86vw)}
 .p-screen.call{--photo:none;background:linear-gradient(180deg,rgba(8,11,17,.55),rgba(8,11,17,.9)),var(--photo) center/cover,linear-gradient(160deg,#10202a,#0a0e15)}

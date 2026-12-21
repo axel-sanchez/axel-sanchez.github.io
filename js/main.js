@@ -404,34 +404,6 @@
   });
 
   /* ---------- Contacto ---------- */
-  const svg = {
-    mail: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
-    li: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.84-2 3.8-2 4.06 0 4.8 2.67 4.8 6.14V21h-4v-4.9c0-1.17-.02-2.67-1.63-2.67-1.63 0-1.88 1.27-1.88 2.58V21h-4z"/></svg>',
-    pin: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
-    dl: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 20h16"/></svg>',
-  };
-  function card(tag, icon, small, big, hint, attrs, onClick) {
-    const c = el(tag, 'c-card');
-    Object.entries(attrs || {}).forEach(([k, v]) => c.setAttribute(k, v));
-    const ic = el('span', 'c-ic');
-    ic.innerHTML = icon;
-    const tx = el('span');
-    tx.append(el('small', '', small), el('b', '', big));
-    if (hint) tx.appendChild(el('em', '', hint));
-    c.append(ic, tx);
-    if (onClick) c.addEventListener('click', onClick);
-    return c;
-  }
-  const cg = $('#contactGrid');
-  cg.append(
-    card('button', svg.mail, 'Email', D.email, 'Tocá para copiar', { type: 'button' }, async () => {
-      try { await navigator.clipboard.writeText(D.email); toast('Email copiado ✓'); }
-      catch { location.href = 'mailto:' + D.email; }
-    }),
-    card('a', svg.li, 'LinkedIn', D.linkedinLabel, 'Abrir perfil', { href: D.linkedin, target: '_blank', rel: 'noopener noreferrer' }),
-    card('div', svg.pin, 'Ubicación', D.location, ''),
-    card('a', svg.dl, 'Currículum', 'Descargar PDF', 'Axel_Sanchez_CV.pdf', { href: D.cvPdf, download: 'Axel_Sanchez_CV.pdf' })
-  );
   /* ---------- Llamada entrante (contacto) ---------- */
   (function call() {
     const scr = $('#callScreen'), ring = $('#callRing'), on = $('#callOn');
@@ -467,7 +439,10 @@
       mailRow,
       row('in', 'LinkedIn', D.linkedinLabel, { href: D.linkedin, target: '_blank', rel: 'noopener noreferrer' }),
       row('↓', 'Descargar mi CV', 'PDF', { href: D.cvPdf, download: 'Axel_Sanchez_CV.pdf' }),
-      row('⌖', D.location, 'Ubicación', { 'aria-disabled': 'true' }, 'div')
+      row('WA', 'Escribime por WhatsApp', D.phoneLabel, {
+        href: 'https://wa.me/' + D.whatsapp + '?text=' + encodeURIComponent('Hola Axel, vi tu CV web y me gustaría hablar con vos.'),
+        target: '_blank', rel: 'noopener noreferrer',
+      })
     );
 
     let timer, secs = 0;
