@@ -133,7 +133,7 @@ window.CV_DATA = {
 
   experience: [
     {
-      id: "cg", short: "CG", color: "#3ddc84", months: 14,
+      id: "cg", short: "CG", label: "Control Global", color: "#3ddc84", months: 14,
       role: "Full Stack Developer",
       company: "Control Global",
       period: "Agosto 2025 – Septiembre 2026",
@@ -206,7 +206,7 @@ window.CV_DATA = {
       ],
     },
     {
-      id: "fc", short: "FC", color: "#ff5d8f", months: 12,
+      id: "fc", short: "FC", label: "Farmacity", color: "#ff5d8f", months: 12,
       role: "Desarrollador Android",
       company: "Farmacity",
       period: "Septiembre 2024 – Agosto 2025",
@@ -226,7 +226,7 @@ window.CV_DATA = {
       ],
     },
     {
-      id: "ml", short: "ML", color: "#ffd93d", months: 15,
+      id: "ml", short: "ML", label: "Mercado Libre", color: "#ffd93d", months: 15,
       role: "Desarrollador Android",
       company: "Mercado Libre",
       period: "Julio 2023 – Septiembre 2024",
@@ -245,7 +245,7 @@ window.CV_DATA = {
       ],
     },
     {
-      id: "bci", short: "BCI", color: "#4da3ff", months: 26,
+      id: "bci", short: "BCI", label: "Banco BCI", color: "#4da3ff", months: 26,
       role: "Desarrollador Android",
       company: "Banco BCI",
       period: "Junio 2021 – Julio 2023",
@@ -264,7 +264,7 @@ window.CV_DATA = {
       ],
     },
     {
-      id: "ub", short: "UB", color: "#ff9f43", months: 25,
+      id: "ub", short: "UB", label: "UBICUO", color: "#ff9f43", months: 25,
       role: "Desarrollador Android",
       company: "UBICUO Technologies",
       period: "Junio 2019 – Junio 2021",

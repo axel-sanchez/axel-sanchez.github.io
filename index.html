@@ -84,23 +84,43 @@
     <!-- EXPERIENCIA -->
     <section id="experiencia" class="section">
       <div class="head reveal"><span class="idx">02</span><h2>Experiencia profesional</h2></div>
-      <p class="sub reveal">Cada empresa es un planeta que orbita a mi alrededor: cuanto más afuera, más reciente; cuanto más grande, más tiempo estuve. Tocá uno para ver la misión.</p>
+      <p class="sub reveal">Mi recorrido profesional, como apps instaladas en mi teléfono. Filtrá por tecnología para ver en cuáles la usé.</p>
       <div class="filters reveal" id="filters" role="group" aria-label="Filtrar por tecnología"></div>
-      <div class="galaxy reveal">
-        <div class="sys-col">
-          <div class="system" id="system" tabindex="0" aria-label="Mapa orbital de mi experiencia. Usá las flechas para cambiar de misión.">
-            <div class="orbits" id="orbits"></div>
-            <div class="sun" aria-hidden="true">
-              <span id="sunInit">AS</span><img id="sunImg" alt="" hidden>
+      <div class="phone-wrap reveal">
+        <aside class="p-side">
+          <h3>Apps instaladas</h3>
+          <p class="p-hint">Cada empresa donde trabajé es una app en mi teléfono. Tocá una para abrirla y ver qué construí ahí.</p>
+          <ol class="p-list" id="pList"></ol>
+          <button class="btn small" id="tourBtn" type="button">▶ Recorrido automático</button>
+        </aside>
+
+        <div class="phone" id="phone" tabindex="0" aria-label="Teléfono con mis experiencias como apps. Usá las flechas para cambiar de app y Escape para volver al inicio.">
+          <span class="punch" aria-hidden="true"></span>
+          <div class="p-screen" id="pScreen">
+            <div class="status" aria-hidden="true">
+              <span id="pTime">9:41</span>
+              <span class="status-r">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 18.5 1.5 8a15 15 0 0 1 21 0z" opacity=".95"/></svg>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M2 22h20V2z"/></svg>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="7" y="3" width="10" height="19" rx="2"/><rect x="10" y="1" width="4" height="2"/></svg>
+              </span>
             </div>
+
+            <div class="home" id="home">
+              <div class="widget" aria-hidden="true">
+                <div class="w-time" id="wTime">9:41</div>
+                <div class="w-date" id="wDate"></div>
+                <div class="w-sub"><span class="dot"></span> Axel Sanchez · Senior Mobile Dev</div>
+              </div>
+              <div class="app-grid" id="appGrid"></div>
+              <div class="dock" id="dock"></div>
+            </div>
+
+            <section class="app" id="app" hidden></section>
+
+            <div class="navbar"><button id="navPill" type="button" aria-label="Volver al inicio"></button></div>
           </div>
-          <div class="sys-ctrl">
-            <button class="btn small" id="tourBtn" type="button">🚀 Recorrido automático</button>
-            <button class="btn small ghost" id="pauseBtn" type="button">⏸ Pausar órbitas</button>
-          </div>
-          <div class="stepper" id="stepper" aria-label="Línea de tiempo"></div>
         </div>
-        <article class="mission" id="mission" aria-live="polite"></article>
       </div>
       <div class="edu reveal">
         <h3>Educación</h3>
