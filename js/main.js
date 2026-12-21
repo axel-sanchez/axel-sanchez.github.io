@@ -333,75 +333,232 @@
     $('#edu').appendChild(c);
   });
 
-  /* ---------- Skills ---------- */
-  const tabs = $('#skillTabs'), panel = $('#skillPanel');
-  function showSkill(id) {
-    const s = D.skills.find(x => x.id === id);
-    tabs.querySelectorAll('.tab').forEach(t => {
-      const on = t.dataset.id === id;
-      t.classList.toggle('on', on);
-      t.setAttribute('aria-selected', on);
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  /* ---------- Habilidades: build.gradle.kts ---------- */
+  const codeEl = $('#ideCode');
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&');
+  const tokensOf = name => {
+    const base = name.replace(/\(.*?\)/g, '').trim().toLowerCase();
+    return [...new Set([base, ...base.split('/').map(t => t.trim())])].filter(t => t.length >= 3);
+  };
+  const jobText = j => (j.tags.join(' | ') + ' | ' + j.groups.flatMap(g => g.items).join(' | ')).toLowerCase();
+  function usedIn(name) {
+    const toks = tokensOf(name);
+    const res = jobs.filter(j => {
+      const t = jobText(j);
+      return toks.some(k => new RegExp('(^|[^a-z0-9áéíóúñ])' + esc(k) + '($|[^a-z0-9áéíóúñ])').test(t));
     });
-    panel.replaceChildren();
-    const h = el('h3');
-    h.append(el('span', '', s.icon), s.name);
-    const pills = el('div', 'pills');
-    s.items.forEach((it, i) => {
-      const p = el('button', 'pill', it);
-      p.type = 'button';
-      p.style.animationDelay = i * 55 + 'ms';
-      p.title = 'Ver dónde lo usé';
-      p.addEventListener('click', () => jumpToTech(it));
-      pills.appendChild(p);
-    });
-    panel.append(h, pills);
+    const tag = allTags.find(t => toks.includes(t.toLowerCase())) || null;
+    return { jobs: res, tag };
   }
-  D.skills.forEach(s => {
-    const t = el('button', 'tab', s.name);
-    t.type = 'button';
-    t.dataset.id = s.id;
-    t.setAttribute('role', 'tab');
-    t.addEventListener('click', () => showSkill(s.id));
-    tabs.appendChild(t);
-  });
-  showSkill(D.skills[0].id);
+  const confFor = (cat, item) => {
+    if (cat !== 'test') return 'implementation';
+    return item.startsWith('Unit') ? 'testImplementation' : 'androidTestImplementation';
+  };
 
-  // Resumen tipo "mini cards" (todo a la vista)
-  const sa = $('#skillAll');
-  D.skills.forEach(s => {
-    const m = el('div', 'mini');
-    m.append(el('h4', '', s.name), el('p', '', s.items.join(' · ')));
-    m.addEventListener('click', () => {
-      showSkill(s.id);
-      tabs.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  const groups = [];
+  let openDoc = null;
+  function mkLine(kind) {
+    const r = el('div', 'ln' + (kind ? ' ' + kind : ''));
+    const g = el('span', 'gut');
+    const c = el('span', 'cd');
+    r.append(g, c);
+    codeEl.appendChild(r);
+    return { r, g, c };
+  }
+  const S = (cls, t) => el('span', cls, t);
+
+  (function buildIde() {
+    let l = mkLine('');
+    l.c.append(S('c-cm', '// Habilidades técnicas · ' + D.name));
+    mkLine('');
+    l = mkLine('');
+    l.c.append(S('c-fn', 'dependencies'), ' {');
+
+    D.skills.forEach(s => {
+      const head = mkLine('ghead');
+      const fold = el('button', 'fold', '▾');
+      fold.type = 'button';
+      fold.setAttribute('aria-label', 'Plegar ' + s.name);
+      fold.setAttribute('aria-expanded', 'true');
+      head.g.appendChild(fold);
+      const note = S('c-note', '');
+      head.c.append('    ', S('c-cm', '// ' + s.name), note);
+      const grp = { head, fold, note, rows: [], docs: [], folded: false, n: s.items.length };
+      groups.push(grp);
+
+      s.items.forEach(item => {
+        const row = mkLine('dep');
+        const b = el('button', 'dep-btn');
+        b.type = 'button';
+        b.append('    ', S('c-fn', confFor(s.id, item)), '(', S('c-st', '"' + item + '"'), ')');
+        row.c.appendChild(b);
+        row.r.appendChild(S('ok-mark', '✓'));
+        grp.rows.push(row.r);
+        b.addEventListener('click', () => toggleDoc(row.r, item, b));
+      });
+
+      fold.addEventListener('click', () => setFold(grp, !grp.folded));
     });
-    sa.appendChild(m);
+    mkLine('').c.append('}');
+  })();
+
+  function setFold(g, f) {
+    g.folded = f;
+    g.fold.textContent = f ? '▸' : '▾';
+    g.fold.setAttribute('aria-expanded', String(!f));
+    g.note.textContent = f ? `  { ${g.n} }` : '';
+    g.rows.forEach(r => (r.hidden = f));
+    if (f && openDoc && g.rows.includes(openDoc.row)) closeDoc();
+  }
+  $('#foldAll').addEventListener('click', e => {
+    const fold = groups.some(g => !g.folded);
+    groups.forEach(g => setFold(g, fold));
+    e.target.textContent = fold ? 'Expandir todo' : 'Contraer todo';
   });
 
-  // Tocar una skill filtra la experiencia si hay coincidencia exacta con una tag
-  function jumpToTech(name) {
-    const n = name.toLowerCase();
-    const hit = allTags.find(t => n === t.toLowerCase() || n.startsWith(t.toLowerCase() + ' ') || t.toLowerCase().startsWith(n.split(' ')[0]) && n.split(' ')[0].length > 3);
-    if (!hit) { toast('Esta tecnología aparece en el detalle de la experiencia'); return; }
-    setFilter(hit);
-    $('#experiencia').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
-    toast('Filtrando experiencia por ' + hit);
+  function closeDoc() {
+    if (!openDoc) return;
+    openDoc.doc.remove();
+    openDoc.btn.classList.remove('sel');
+    openDoc = null;
+  }
+  function toggleDoc(row, name, btn) {
+    const same = openDoc && openDoc.row === row;
+    closeDoc();
+    if (same) return;
+    const u = usedIn(name);
+    const doc = el('div', 'doc');
+    doc.append(el('b', 'doc-t', name));
+    if (u.jobs.length) {
+      doc.append(el('span', 'doc-k', 'Lo usé en:'));
+      const chips = el('div', 'doc-chips');
+      u.jobs.forEach(j => {
+        const c = el('button', 'doc-chip', j.label || j.company);
+        c.type = 'button';
+        c.style.setProperty('--c', j.color);
+        c.addEventListener('click', () => {
+          $('#experiencia').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+          setTimeout(() => { stopTour(); openApp(jobs.indexOf(j)); }, reduced ? 0 : 650);
+        });
+        chips.appendChild(c);
+      });
+      doc.append(chips);
+      if (u.tag) {
+        const h = el('button', 'doc-link', 'Resaltar en el teléfono →');
+        h.type = 'button';
+        h.addEventListener('click', () => {
+          setFilter(u.tag);
+          $('#experiencia').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+        });
+        doc.append(h);
+      }
+    } else {
+      doc.append(el('span', 'doc-k', 'Forma parte de mi stack. El detalle completo está en mi CV.'));
+    }
+    row.after(doc);
+    btn.classList.add('sel');
+    openDoc = { row, doc, btn };
   }
 
-  /* ---------- IA ---------- */
+  // Sync de Gradle (animación)
+  let syncing = false;
+  async function runSync() {
+    if (syncing) return;
+    syncing = true;
+    const bar = $('#ideSync'), msg = $('#syncMsg'), btn = $('#syncBtn');
+    const deps = [...codeEl.querySelectorAll('.dep')];
+    deps.forEach(d => d.classList.remove('resolved'));
+    bar.className = 'ide-sync busy';
+    msg.textContent = 'Syncing project with Gradle files…';
+    btn.disabled = true;
+    for (const d of deps) {
+      if (!reduced) await sleep(26);
+      d.classList.add('resolved');
+    }
+    if (!reduced) await sleep(200);
+    bar.className = 'ide-sync ok';
+    msg.textContent = `BUILD SUCCESSFUL · ${deps.length} dependencies resolved`;
+    btn.textContent = 'Sync again';
+    btn.disabled = false;
+    syncing = false;
+  }
+  $('#syncBtn').addEventListener('click', runSync);
+  new IntersectionObserver((es, o) => {
+    if (es[0].isIntersecting) { o.disconnect(); setTimeout(runSync, 700); }
+  }, { threshold: .25 }).observe($('#ide'));
+
+  /* ---------- IA: flujo de desarrollo ---------- */
   $('#aiTitle').textContent = D.ai.title;
   $('#aiIntro').textContent = D.ai.intro;
-  D.ai.points.forEach((p, i) => {
-    const c = el('div', 'ai-card reveal');
-    c.style.transitionDelay = i * 80 + 'ms';
-    c.append(el('div', 'ai-n', '0' + (i + 1)), el('h3', '', p.t), el('p', '', p.d));
-    c.addEventListener('mousemove', e => {
-      const b = c.getBoundingClientRect();
-      c.style.setProperty('--mx', e.clientX - b.left + 'px');
-      c.style.setProperty('--my', e.clientY - b.top + 'px');
-    });
-    $('#aiGrid').appendChild(c);
+  const stages = D.ai.stages;
+  const stagesEl = $('#aiStages'), log = $('#aiLog');
+  let token = 0;
+
+  const nodes = stages.map((s, i) => {
+    const li = el('li');
+    const b = el('button', 'st');
+    b.type = 'button';
+    b.append(el('span', 'st-ic', s.icon), el('span', 'st-n', s.name));
+    b.setAttribute('aria-label', `${s.name}: ${s.title}`);
+    b.addEventListener('click', () => { token++; renderStage(i, !reduced, token, true); });
+    li.appendChild(b);
+    stagesEl.appendChild(li);
+    return li;
   });
+
+  const tl = (cls, txt) => { const d = el('div', 'tl ' + cls, txt); log.appendChild(d); return d; };
+  async function renderStage(i, anim, tk, single) {
+    nodes.forEach((n, k) => {
+      n.classList.toggle('done', k < i);
+      n.classList.toggle('active', k === i);
+    });
+    const s = stages[i];
+    log.replaceChildren();
+    tl('cm', '# ' + s.title);
+    tl('cm', '# ' + s.text);
+    tl('', '');
+    const cmd = tl('cmd', '');
+    cmd.append(S('pr', '$ '));
+    const typed = S('', '');
+    cmd.append(typed);
+    const caret = S('tcaret', '');
+    cmd.append(caret);
+    if (anim) {
+      for (const ch of s.cmd) {
+        typed.textContent += ch;
+        await sleep(32);
+        if (tk !== token) return false;
+      }
+      await sleep(260);
+    } else typed.textContent = s.cmd;
+    caret.remove();
+    for (const t of s.ok) {
+      if (anim) { await sleep(260); if (tk !== token) return false; }
+      const d = tl('ok', '');
+      d.append(S('mk', '✓ '), t);
+    }
+    return true;
+  }
+  async function play() {
+    const tk = ++token;
+    for (let i = 0; i < stages.length; i++) {
+      if (!(await renderStage(i, true, tk))) return;
+      await sleep(1000);
+      if (tk !== token) return;
+    }
+    nodes.forEach(n => { n.classList.add('done'); n.classList.remove('active'); });
+    tl('', '');
+    const d = tl('ok done-line', '');
+    d.append(S('mk', '✓ '), 'Flujo completo: de la spec al deploy');
+  }
+  $('#aiReplay').addEventListener('click', () => { if (reduced) { token++; renderStage(0, false, token); } else play(); });
+  renderStage(0, false, 0);
+  new IntersectionObserver((es, o) => {
+    if (es[0].isIntersecting && !reduced) { o.disconnect(); play(); }
+  }, { threshold: .4 }).observe($('#aiFlow'));
+
 
   /* ---------- Contacto ---------- */
   /* ---------- Llamada entrante (contacto) ---------- */

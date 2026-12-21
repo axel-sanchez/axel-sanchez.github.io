@@ -113,22 +113,42 @@ window.CV_DATA = {
     title: "Desarrollo con IA",
     intro:
       "Incorporo activamente prácticas de Spec-Driven Development y herramientas de IA para acelerar ciclos de desarrollo sin sacrificar calidad.",
-    points: [
+    // Cada etapa usa solo lo que figura en el CV. Los comandos del "terminal" son ilustrativos.
+    stages: [
       {
-        t: "Spec-Driven Development",
-        d: "Instrucciones y restricciones bien definidas para desarrollar con IA.",
+        id: "spec", icon: "◈", name: "Spec",
+        title: "Spec-Driven Development",
+        text: "Instrucciones y restricciones bien definidas para desarrollar con IA.",
+        cmd: "sdd define",
+        ok: ["instrucciones bien definidas", "restricciones bien definidas"],
       },
       {
-        t: "Claude Code, Cursor y GitHub Copilot",
-        d: "Para desarrollo, refactorización, tests, documentación y análisis de código (vulnerabilidades, memoria y uso de datos).",
+        id: "dev", icon: "✦", name: "Desarrollo",
+        title: "Claude Code · Cursor · GitHub Copilot",
+        text: "Para desarrollo, refactorización, tests, documentación y análisis de código.",
+        cmd: "ai assist",
+        ok: ["desarrollo", "refactorización", "tests", "documentación"],
       },
       {
-        t: "Testing automatizado",
-        d: "Tests unitarios, Espresso y Appium (E2E) en Android.",
+        id: "test", icon: "✓", name: "Testing",
+        title: "Testing automatizado",
+        text: "Tests unitarios, Espresso y Appium (E2E) en Android.",
+        cmd: "run tests",
+        ok: ["Unit Testing", "Espresso", "Appium (E2E)"],
       },
       {
-        t: "CI/CD",
-        d: "Trabajo con pipelines de integración y entrega continua.",
+        id: "scan", icon: "⌕", name: "Análisis",
+        title: "Análisis de código",
+        text: "Análisis de vulnerabilidades, memoria y uso de datos.",
+        cmd: "analyze code",
+        ok: ["vulnerabilidades", "memoria", "uso de datos"],
+      },
+      {
+        id: "ci", icon: "⇢", name: "CI/CD",
+        title: "Pipelines de CI/CD",
+        text: "Trabajo con pipelines de integración y entrega continua.",
+        cmd: "run pipeline",
+        ok: ["CI/CD"],
       },
     ],
   },
