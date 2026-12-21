@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261221b">
+  <link rel="stylesheet" href="css/styles.css?v=20261221d">
 </head>
 <body>
   <div class="progress" id="progress" aria-hidden="true"></div>
@@ -146,8 +146,42 @@
     <!-- CONTACTO -->
     <section id="contacto" class="section contact">
       <div class="head reveal"><span class="idx">05</span><h2>Contacto</h2></div>
-      <p class="sub reveal">¿Charlamos? Escribime por mail o encontrame en LinkedIn.</p>
-      <div class="contact-grid reveal" id="contactGrid"></div>
+      <p class="sub reveal">¿Charlamos? Escribime por mail, encontrame en LinkedIn o atendé mi llamada.</p>
+      <div class="contact-wrap reveal">
+        <div class="contact-grid" id="contactGrid"></div>
+
+        <div class="phone call-phone" id="callPhone" aria-label="Llamada entrante de Axel Sanchez">
+          <span class="punch" aria-hidden="true"></span>
+          <div class="p-screen call" id="callScreen">
+            <!-- Llamada entrante -->
+            <div class="call-view" id="callRing">
+              <p class="call-kicker">Llamada entrante…</p>
+              <div class="c-avatar">
+                <i></i><i></i><i></i>
+                <div class="c-face"><span id="callInit">AS</span><img id="callImg" alt="" hidden></div>
+              </div>
+              <h3 class="call-name">Axel Sanchez</h3>
+              <p class="call-sub">Senior Mobile Developer</p>
+              <div class="call-actions">
+                <div><button class="c-btn no" id="callNo" type="button" aria-label="Rechazar"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.99.99 0 0 1-.29-.7c0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg></button><span>Rechazar</span></div>
+                <div><button class="c-btn yes" id="callYes" type="button" aria-label="Atender"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg></button><span>Atender</span></div>
+              </div>
+            </div>
+
+            <!-- En llamada -->
+            <div class="call-view" id="callOn" hidden>
+              <p class="call-kicker"><span class="rec"></span> En llamada · <b id="callTimer">00:00</b></p>
+              <h3 class="call-name sm">Axel Sanchez</h3>
+              <p class="call-sub">Disponible para nuevos desafíos</p>
+              <div class="call-opts" id="callOpts"></div>
+              <div class="call-actions one">
+                <div><button class="c-btn no" id="callEnd" type="button" aria-label="Colgar"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.99.99 0 0 1-.29-.7c0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg></button><span>Colgar</span></div>
+              </div>
+            </div>
+            <div class="navbar"><span class="gesture"></span></div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -158,7 +192,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/data.js?v=20261221b"></script>
-  <script src="js/main.js?v=20261221b"></script>
+  <script src="js/data.js?v=20261221d"></script>
+  <script src="js/main.js?v=20261221d"></script>
 </body>
 </html>

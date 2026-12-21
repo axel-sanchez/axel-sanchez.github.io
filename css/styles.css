@@ -284,3 +284,52 @@ h1{font-size:clamp(38px,6.6vw,74px);line-height:1.05;letter-spacing:-.035em;font
 @media (prefers-reduced-motion:reduce){
   .app.opening,.app.closing,.app.swap{animation:none!important}
 }
+
+/* ===== CONTACTO: LLAMADA ENTRANTE ===== */
+.contact-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center}
+.contact-wrap .contact-grid{grid-template-columns:1fr;gap:14px;max-width:460px}
+.call-phone{width:min(300px,86vw)}
+.p-screen.call{--photo:none;background:linear-gradient(180deg,rgba(8,11,17,.55),rgba(8,11,17,.9)),var(--photo) center/cover,linear-gradient(160deg,#10202a,#0a0e15)}
+.p-screen.call::before{content:"";position:absolute;inset:0;backdrop-filter:blur(28px) saturate(1.2);-webkit-backdrop-filter:blur(28px) saturate(1.2);z-index:-1}
+.call-view{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:64px 22px 44px}
+.call-view[hidden]{display:none}
+.call-kicker{font-size:13px;letter-spacing:.04em;color:#cfd9e4;display:flex;align-items:center;gap:8px}
+.rec{width:8px;height:8px;border-radius:50%;background:#3ddc84;animation:pulse2 1.4s infinite}
+.c-avatar{position:relative;width:128px;height:128px;margin:34px 0 20px}
+.c-avatar i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(61,220,132,.55);animation:ringp 2.4s ease-out infinite}
+.c-avatar i:nth-child(2){animation-delay:.8s}.c-avatar i:nth-child(3){animation-delay:1.6s}
+@keyframes ringp{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
+.c-face{position:absolute;inset:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#16202c,#0e1620);border:3px solid #fff3;font:800 40px var(--sans);color:var(--accent);animation:vibe 2.4s ease-in-out infinite}
+.c-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes vibe{0%,70%,100%{transform:none}74%{transform:rotate(-5deg)}78%{transform:rotate(5deg)}82%{transform:rotate(-4deg)}86%{transform:rotate(4deg)}90%{transform:rotate(-2deg)}}
+.call-name{font-size:26px;font-weight:700;letter-spacing:-.01em;color:#fff}
+.call-name.sm{font-size:22px;margin-top:16px}
+.call-sub{margin-top:4px;font-size:13.5px;color:#b6c3d2}
+.call-actions{margin-top:auto;display:flex;gap:56px;justify-content:center;width:100%}
+.call-actions>div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:#cfd9e4}
+.c-btn{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;color:#fff;transition:transform .2s}
+.c-btn:hover{transform:scale(1.08)}.c-btn:active{transform:scale(.94)}
+.c-btn.no{background:#ff4d5e;box-shadow:0 10px 24px -8px #ff4d5e}
+.c-btn.yes{background:#27c96a;box-shadow:0 10px 24px -8px #27c96a;animation:bounce 1.2s ease-in-out infinite}
+.c-btn.no svg{transform:rotate(135deg)}
+.call-actions.one{gap:0}
+@keyframes bounce{50%{transform:translateY(-8px)}}
+.call-view.nope .c-avatar{animation:nope .45s}
+@keyframes nope{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.call-view.swap{animation:appSwap .4s cubic-bezier(.2,.8,.2,1) both}
+.call-opts{width:100%;margin-top:20px;display:grid;gap:9px;text-align:left}
+.opt-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+.opt{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.08);color:#fff;transition:.2s;min-width:0}
+a.opt:hover{background:rgba(255,255,255,.16);border-color:var(--accent)}
+.opt-ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(61,220,132,.18);color:var(--accent);font:700 13px var(--mono)}
+.opt-tx{min-width:0;flex:1}
+.opt-tx b{display:block;font-size:12.5px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.opt-tx small{display:block;font-size:10.5px;color:#9fb0c3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.opt-copy{padding:0 12px;border-radius:14px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.08);color:#cfd9e4;font:600 11px var(--mono);transition:.2s}
+.opt-copy:hover{border-color:var(--accent);color:var(--accent)}
+.navbar .gesture{width:100px;height:4px;border-radius:3px;background:rgba(255,255,255,.7)}
+.call-phone .status{z-index:5}
+@media (max-width:900px){
+  .contact-wrap{grid-template-columns:1fr;gap:34px}
+  .contact-wrap .contact-grid{max-width:none}
+}

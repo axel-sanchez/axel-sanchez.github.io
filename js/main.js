@@ -432,6 +432,65 @@
     card('div', svg.pin, 'Ubicación', D.location, ''),
     card('a', svg.dl, 'Currículum', 'Descargar PDF', 'Axel_Sanchez_CV.pdf', { href: D.cvPdf, download: 'Axel_Sanchez_CV.pdf' })
   );
+  /* ---------- Llamada entrante (contacto) ---------- */
+  (function call() {
+    const scr = $('#callScreen'), ring = $('#callRing'), on = $('#callOn');
+    const st = $('.status').cloneNode(true);
+    st.querySelector('#pTime')?.removeAttribute('id');
+    scr.prepend(st);
+    scr.style.setProperty('--photo', `url("${D.photo}")`);
+    $('#callInit').textContent = D.initials;
+    const ci = $('#callImg');
+    ci.addEventListener('load', () => { ci.hidden = false; $('#callInit').hidden = true; });
+    ci.src = D.photo;
+
+    const opts = $('#callOpts');
+    const row = (icon, title, sub, attrs, tag = 'a') => {
+      const r = el(tag, 'opt');
+      Object.entries(attrs || {}).forEach(([k, v]) => r.setAttribute(k, v));
+      const ic = el('span', 'opt-ic', icon);
+      const tx = el('span', 'opt-tx');
+      tx.append(el('b', '', title), el('small', '', sub));
+      r.append(ic, tx);
+      return r;
+    };
+    const mail = row('✉', 'Enviar email', D.email, { href: 'mailto:' + D.email });
+    const copy = el('button', 'opt-copy', 'Copiar');
+    copy.type = 'button';
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(D.email); toast('Email copiado ✓'); }
+      catch { toast(D.email); }
+    });
+    const mailRow = el('div', 'opt-row');
+    mailRow.append(mail, copy);
+    opts.append(
+      mailRow,
+      row('in', 'LinkedIn', D.linkedinLabel, { href: D.linkedin, target: '_blank', rel: 'noopener noreferrer' }),
+      row('↓', 'Descargar mi CV', 'PDF', { href: D.cvPdf, download: 'Axel_Sanchez_CV.pdf' }),
+      row('⌖', D.location, 'Ubicación', { 'aria-disabled': 'true' }, 'div')
+    );
+
+    let timer, secs = 0;
+    function fmt(s) { return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+    function answer() {
+      ring.hidden = true; on.hidden = false;
+      on.classList.remove('swap'); void on.offsetWidth; on.classList.add('swap');
+      secs = 0; $('#callTimer').textContent = '00:00';
+      clearInterval(timer);
+      timer = setInterval(() => { secs++; $('#callTimer').textContent = fmt(secs); }, 1000);
+    }
+    function hangup() {
+      clearInterval(timer);
+      on.hidden = true; ring.hidden = false;
+    }
+    $('#callYes').addEventListener('click', answer);
+    $('#callEnd').addEventListener('click', hangup);
+    $('#callNo').addEventListener('click', () => {
+      toast('¡Ey! Probá atender 😄');
+      ring.classList.remove('nope'); void ring.offsetWidth; ring.classList.add('nope');
+    });
+  })();
+
   $('#footTxt').textContent = `© ${new Date().getFullYear()} ${D.name} · Hecho con HTML, CSS y JS`;
   $('#toTop').addEventListener('click', () => scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }));
 
