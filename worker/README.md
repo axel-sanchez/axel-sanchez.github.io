@@ -1,0 +1,25 @@
+# Chat del CV: cómo publicarlo
+
+No hace falta instalar Node: Cloudflare compila el Worker desde GitHub.
+
+1. Subí estos cambios a GitHub (el chat sigue oculto en la web hasta el paso 5).
+2. Creá la API key en https://aistudio.google.com/apikey, en un proyecto **sin facturación** para quedarte en el plan gratis.
+3. En https://dash.cloudflare.com: **Workers & Pages → Create → Import a repository** y elegí `axel-sanchez.github.io`.
+   - Project name: `cv-chat`
+   - Root directory: `worker`
+   - Deploy command: `npx wrangler deploy`
+4. En el Worker `cv-chat`: **Settings → Variables and Secrets → Add**, tipo **Secret**, nombre `GEMINI_API_KEY`.
+   Nunca pegues la key en el repositorio.
+5. Copiá la URL del Worker (`https://cv-chat.<tu-subdominio>.workers.dev`) en `chatUrl` dentro de `js/data.js`,
+   cambiá el `?v=` de `data.js` en `index.html` y subí el cambio.
+
+## Comprobar que funciona
+
+Hacé una pregunta en la web publicada. En la pestaña Network del navegador, la respuesta trae
+`"source": "gemini"` o `"source": "backup"`. Si siempre dice `backup`, mirá los **Logs** del Worker:
+ahí aparece el error de Gemini.
+
+## Mantenimiento
+
+- El bot lee `js/data.js` y `worker/src/notas.js`. Con cada push, Cloudflare vuelve a publicar el Worker.
+- Los modelos se cambian en `GEMINI_MODEL` y `BACKUP_MODEL` (`src/index.js`).

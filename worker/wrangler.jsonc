@@ -1,0 +1,14 @@
+{
+  "name": "cv-chat",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "ai": { "binding": "AI" },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://axel-sanchez.github.io"
+  },
+  // Máximo 6 preguntas por minuto por visitante
+  "ratelimits": [
+    { "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 6, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+}
