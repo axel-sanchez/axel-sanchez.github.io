@@ -15,6 +15,8 @@ export const NOTAS = `
 - Actualmente estoy aprendiendo mucho sobre IA. Estoy creando mis propios agentes de desarrollo especializados por rol (desarrollador Android, diseñador, DevOps, QA, entre otros).
 - También integro IA en aplicaciones: este chat de mi CV es un ejemplo, con la API de Gemini como modelo principal y Gemma en Cloudflare Workers AI como respaldo.
 
+- No terminé la carrera de Ingeniería en Sistemas: la cursé en la UTN entre 2017 y 2018. No soy ingeniero.
+
 Detalle por trabajo:
 - En todos mis trabajos el lenguaje principal fue Kotlin. En algunos me tocó modificar código antiguo en Java.
 - UBICUO: aplicación de higiene y seguridad. Lo más importante era sincronizar bien los datos entre dispositivos: con notificaciones silenciosas actualizábamos todas las apps. Usé Kotlin, vistas en XML, SQLite, Koin, Google Analytics, Crashlytics y Firebase, y también desarrollé las Cloud Functions en Node.js.
