@@ -66,6 +66,28 @@
     return b;
   }
 
+  // Convierte email, teléfono y LinkedIn en links (sin usar innerHTML)
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const CONTACTS = [
+    [esc(D.email), () => 'mailto:' + D.email],
+    [esc(D.phoneLabel), () => 'https://wa.me/' + D.whatsapp],
+    ['(?:https?://)?(?:www\\.)?' + esc(D.linkedinLabel), () => D.linkedin],
+  ];
+  const CONTACT_RE = new RegExp(CONTACTS.map(c => '(' + c[0] + ')').join('|'), 'g');
+
+  function linkify(node, text) {
+    let last = 0;
+    for (const m of text.matchAll(CONTACT_RE)) {
+      const a = el('a', '', m[0]);
+      a.href = CONTACTS[m.slice(1).findIndex(Boolean)][1]();
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      node.append(text.slice(last, m.index), a);
+      last = m.index + m[0].length;
+    }
+    node.append(text.slice(last));
+  }
+
   function errorBubble(text) {
     const b = bubble('bot err', text + ' ');
     const a = el('a', '', 'Escribime por WhatsApp');
@@ -98,7 +120,8 @@
       const { reply } = await res.json();
       if (!reply) throw new Error('empty');
       wait.remove();
-      bubble('bot', reply);
+      linkify(bubble('bot'), reply);
+      log.scrollTop = log.scrollHeight;
       history.push({ role: 'bot', text: reply });
     } catch (err) {
       wait.remove();
