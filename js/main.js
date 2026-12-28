@@ -319,7 +319,7 @@
   all.type = 'button';
   all.addEventListener('click', () => setFilter(null));
   filters.appendChild(all);
-  allTags.forEach(t => {
+  D.filters.forEach(t => {
     const c = el('button', 'chip', t);
     c.type = 'button';
     c.dataset.tag = t;
@@ -354,7 +354,7 @@
   }
   const confFor = (cat, item) => {
     if (cat !== 'test') return 'implementation';
-    return item.startsWith('Unit') ? 'testImplementation' : 'androidTestImplementation';
+    return /^(Unit|JUnit|Mockito|Hamcrest)/.test(item) ? 'testImplementation' : 'androidTestImplementation';
   };
 
   const groups = [];

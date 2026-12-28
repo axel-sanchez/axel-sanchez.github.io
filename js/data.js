@@ -54,21 +54,29 @@ window.CV_DATA = {
         "Clean Architecture",
         "MVVM",
         "Hilt (DI)",
+        "Dagger",
+        "Koin",
         "Coroutines",
         "Flow / StateFlow",
       ],
     },
     {
+      id: "data",
+      name: "Persistencia",
+      icon: "▣",
+      items: ["Room", "SQLite"],
+    },
+    {
       id: "net",
       name: "Networking & integraciones",
       icon: "⇄",
-      items: ["REST API", "WebSockets", "TCP/IP", "Bluetooth", "FTPS", "WebRTC"],
+      items: ["REST API", "Retrofit", "WebSockets", "TCP/IP", "Bluetooth", "FTPS", "WebRTC"],
     },
     {
       id: "test",
       name: "Testing & calidad",
       icon: "✓",
-      items: ["Appium (E2E)", "Espresso", "Unit Testing"],
+      items: ["Appium (E2E)", "Espresso", "Unit Testing", "JUnit", "Mockito", "Hamcrest"],
     },
     {
       id: "tools",
@@ -80,6 +88,9 @@ window.CV_DATA = {
         "Google Play Console",
         "App Store Connect",
         "CI/CD",
+        "Crashlytics",
+        "Google Analytics",
+        "Evergage",
       ],
     },
     {
@@ -147,12 +158,15 @@ window.CV_DATA = {
       {
         id: "ci", icon: "⇢", name: "CI/CD",
         title: "Pipelines de CI/CD",
-        text: "Trabajo con pipelines de integración y entrega continua.",
+        text: "Configuré pipelines de integración y entrega continua.",
         cmd: "run pipeline",
         ok: ["CI/CD"],
       },
     ],
   },
+
+  // Tecnologías que aparecen como botones de filtro en Experiencia
+  filters: ["Kotlin", "Jetpack Compose", "React Native", "Clean Architecture", "MVVM", "Coroutines", "Unit Testing", "Firebase", "CI/CD", "WebRTC", ".NET", "AWS"],
 
   experience: [
     {
@@ -182,6 +196,17 @@ window.CV_DATA = {
         "AWS",
         "Appium",
         "Claude Code",
+        "CI/CD",
+        "Clean Architecture",
+        "MVVM",
+        "Hilt",
+        "Coroutines",
+        "Flow",
+        "Room",
+        "JUnit",
+        "Mockito",
+        "Hamcrest",
+        "Espresso",
       ],
       groups: [
         {
@@ -227,7 +252,7 @@ window.CV_DATA = {
             "Tests unitarios, Espresso y Appium en Android.",
             "Spec-Driven Development: instrucciones y restricciones bien definidas para desarrollar con IA.",
             "Claude Code, Cursor y GitHub Copilot para desarrollo, refactorización, tests, documentación y análisis de código (vulnerabilidades, memoria y uso de datos).",
-            "Trabajo con pipelines de CI/CD.",
+            "Configuré los pipelines de CI/CD.",
           ],
         },
       ],
@@ -240,7 +265,7 @@ window.CV_DATA = {
       duration: "1 año",
       place: "Córdoba, Argentina",
       summary: "",
-      tags: ["Kotlin", "Android", "Jetpack Compose", "Gradle", "Unit Testing"],
+      tags: ["Kotlin", "Android", "Jetpack Compose", "Gradle", "Coroutines", "MVVM", "Clean Architecture", "Retrofit", "Dagger", "JUnit", "Mockito", "Hamcrest", "Espresso", "Unit Testing"],
       groups: [
         {
           title: "",
@@ -260,7 +285,7 @@ window.CV_DATA = {
       duration: "1 año 3 meses",
       place: "Córdoba, Argentina",
       summary: "",
-      tags: ["Kotlin", "Android", "Gradle"],
+      tags: ["Kotlin", "Android", "Gradle", "Coroutines", "MVVM", "Clean Architecture", "Retrofit", "Dagger", "JUnit", "Mockito", "Hamcrest", "Espresso", "Unit Testing"],
       groups: [
         {
           title: "",
@@ -279,7 +304,7 @@ window.CV_DATA = {
       duration: "2 años 2 meses",
       place: "Córdoba, Argentina",
       summary: "",
-      tags: ["Kotlin", "Android", "Gradle"],
+      tags: ["Kotlin", "Android", "Gradle", "Room", "Firebase", "Evergage", "Coroutines", "MVVM", "Clean Architecture", "Retrofit", "Dagger", "JUnit", "Mockito", "Hamcrest", "Espresso", "Unit Testing"],
       groups: [
         {
           title: "",
@@ -298,7 +323,7 @@ window.CV_DATA = {
       duration: "2 años 1 mes",
       place: "Córdoba, Argentina",
       summary: "",
-      tags: ["Kotlin", "Android", "Gradle", "CameraX", "Node.js", "Firebase", "Google Cloud Functions"],
+      tags: ["Kotlin", "Android", "Gradle", "XML", "SQLite", "Koin", "CameraX", "Node.js", "Firebase", "Google Cloud Functions", "Crashlytics", "Google Analytics"],
       groups: [
         {
           title: "",
