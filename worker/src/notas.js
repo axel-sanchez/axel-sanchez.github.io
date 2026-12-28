@@ -18,6 +18,7 @@ export const NOTAS = `
 - No terminé la carrera de Ingeniería en Sistemas: la cursé en la UTN entre 2017 y 2018. No soy ingeniero.
 
 Detalle por trabajo:
+- Jetpack Compose lo usé solamente en Farmacity y en Control Global. No lo usé en Mercado Libre, Banco BCI ni UBICUO.
 - En todos mis trabajos el lenguaje principal fue Kotlin. En algunos me tocó modificar código antiguo en Java.
 - UBICUO: aplicación de higiene y seguridad. Lo más importante era sincronizar bien los datos entre dispositivos: con notificaciones silenciosas actualizábamos todas las apps. Usé Kotlin, vistas en XML, SQLite, Koin, Google Analytics, Crashlytics y Firebase, y también desarrollé las Cloud Functions en Node.js.
 - Banco BCI: trabajé en el área de beneficios. Según dónde navegaba el usuario en la app le ofrecíamos productos; por ejemplo, si entraba a préstamos, le enviábamos una notificación con Firebase o le mostrábamos un diálogo. Usamos Evergage, Kotlin, corrutinas, MVVM, Clean Architecture, Dagger, Room, Retrofit y testing con JUnit, Mockito, Hamcrest y Espresso.
