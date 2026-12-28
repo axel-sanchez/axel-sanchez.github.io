@@ -5,12 +5,11 @@ No hace falta instalar Node: Cloudflare compila el Worker desde GitHub.
 1. Subí estos cambios a GitHub (el chat sigue oculto en la web hasta el paso 5).
 2. Creá la API key en https://aistudio.google.com/apikey, en un proyecto **sin facturación** para quedarte en el plan gratis.
 3. En https://dash.cloudflare.com: **Workers & Pages → Create → Import a repository** y elegí `axel-sanchez.github.io`.
-   - Project name: `cv-chat`
-   - Root directory: `worker`
-   - Deploy command: `npx wrangler deploy`
-4. En el Worker `cv-chat`: **Settings → Variables and Secrets → Add**, tipo **Secret**, nombre `GEMINI_API_KEY`.
+   - Project name: `cv-chatbot`
+   - Deploy command: `npx wrangler deploy --config worker/wrangler.jsonc`
+4. En el Worker `cv-chatbot`: **Settings → Variables and Secrets → Add**, tipo **Secret**, nombre `GEMINI_API_KEY`.
    Nunca pegues la key en el repositorio.
-5. Copiá la URL del Worker (`https://cv-chat.<tu-subdominio>.workers.dev`) en `chatUrl` dentro de `js/data.js`,
+5. Copiá la URL del Worker (`https://cv-chatbot.<tu-subdominio>.workers.dev`) en `chatUrl` dentro de `js/data.js`,
    cambiá el `?v=` de `data.js` en `index.html` y subí el cambio.
 
 ## Comprobar que funciona

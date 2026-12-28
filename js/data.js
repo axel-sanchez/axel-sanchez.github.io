@@ -22,7 +22,7 @@ window.CV_DATA = {
   linkedin: "https://www.linkedin.com/in/axel-sanchez-b812961a4",
   linkedinLabel: "linkedin.com/in/axel-sanchez-b812961a4",
   cvPdf: "assets/Axel_Sanchez_CV.pdf",
-  chatUrl: "", // URL del Worker del chat; vacío = chat oculto en la web publicada
+  chatUrl: "https://cv-chatbot.asanchez-drop.workers.dev", // URL del Worker del chat; vacío = chat oculto en la web publicada
 
   startYear: 2019, // UBICUO Technologies, junio 2019
 
