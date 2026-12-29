@@ -1,7 +1,8 @@
 {
   "name": "cv-chatbot",
   "main": "src/entry.py",
-  "compatibility_flags": ["python_workers"],
+  // disable_python_external_sdk: usa el módulo "workers" incluido (desplegamos sin pywrangler)
+  "compatibility_flags": ["python_workers", "disable_python_external_sdk"],
   "compatibility_date": "2026-12-01",
   "ai": { "binding": "AI" },
   "vars": {
