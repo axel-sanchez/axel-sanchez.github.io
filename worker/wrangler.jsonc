@@ -1,10 +1,12 @@
 {
   "name": "cv-chatbot",
-  "main": "src/index.js",
+  "main": "src/entry.py",
+  "compatibility_flags": ["python_workers"],
   "compatibility_date": "2026-12-01",
   "ai": { "binding": "AI" },
   "vars": {
-    "ALLOWED_ORIGINS": "https://axel-sanchez.github.io"
+    "ALLOWED_ORIGINS": "https://axel-sanchez.github.io",
+    "CV_URL": "https://axel-sanchez.github.io/js/data.js"
   },
   // Máximo 6 preguntas por minuto por visitante
   "ratelimits": [

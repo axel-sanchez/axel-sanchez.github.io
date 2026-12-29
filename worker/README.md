@@ -20,5 +20,8 @@ ahí aparece el error de Gemini.
 
 ## Mantenimiento
 
-- El bot lee `js/data.js` y `worker/src/notas.js`. Con cada push, Cloudflare vuelve a publicar el Worker.
-- Los modelos se cambian en `GEMINI_MODEL` y `BACKUP_MODEL` (`src/index.js`).
+- El backend está en Python (`src/entry.py`).
+- El bot lee `js/data.js` publicado en la web (lo actualiza en unos minutos) y `worker/src/notas.py`.
+  Con cada push, Cloudflare vuelve a publicar el Worker.
+- En `js/data.js` el objeto tiene que ser JSON estricto (sin comentarios ni comas finales).
+- Los modelos se cambian en `GEMINI_MODEL` y `BACKUP_MODEL` (`src/entry.py`).

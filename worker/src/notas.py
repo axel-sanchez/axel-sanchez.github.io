@@ -1,10 +1,10 @@
-// Contexto extra para el bot: anécdotas por proyecto, decisiones técnicas,
-// qué tipo de puesto buscás, disponibilidad, modalidad, etc.
-// Escribí en texto libre entre las comillas invertidas.
-//
-// OJO: todo lo que pongas acá es público (el repo se puede leer y el bot
-// puede repetirlo). No incluyas sueldos ni datos confidenciales de empresas.
-export const NOTAS = `
+# Contexto extra para el bot: anécdotas por proyecto, decisiones técnicas,
+# qué tipo de puesto buscás, disponibilidad, modalidad, etc.
+# Escribí en texto libre entre las comillas triples.
+#
+# OJO: todo lo que pongas acá es público (el repo se puede leer y el bot
+# puede repetirlo). No incluyas sueldos ni datos confidenciales de empresas.
+NOTAS = """
 - Busco un puesto como desarrollador: Android, donde tengo más experiencia; Full Stack, con backend en AWS y Firebase; o AI Engineer, un perfil que me interesa cada vez más (este chat es un ejemplo).
 - En desarrollo híbrido usé React Native y .NET MAUI profesionalmente en Control Global. Con Flutter y Kotlin Multiplatform hice proyectos solo para aprender, no profesionales.
 - Tengo disponibilidad inmediata. Prefiero trabajar remoto, aunque no tengo problema en ir a la oficina en Córdoba. Para un puesto en Buenos Aires podría mudarme, siempre que sea un trabajo estable en relación de dependencia.
@@ -26,4 +26,4 @@ Detalle por trabajo:
 - Farmacity: migré la app de XML a Jetpack Compose, le agregué tests a toda la aplicación y actualicé las versiones que usaba. Las tecnologías fueron las mismas que en los trabajos anteriores.
 - Mi perfil senior se fue consolidando entre Farmacity, con las migraciones, y Control Global, como responsable técnico.
 - Control Global: fui responsable técnico de varias aplicaciones, desde su creación hasta la publicación, y tomaba las decisiones de arquitectura y tecnología. Trabajé con muchos dispositivos físicos: barreras, molinetes, tablets y máquinas expendedoras. Para la señalización de WebRTC usé Ably. Usé Clean Architecture, MVVM, Dagger Hilt, corrutinas, Flow y Room; testing con JUnit, Mockito, Hamcrest, Espresso y Appium. Yo configuré los pipelines de CI/CD. Fue donde empecé a usar IA siguiendo Spec-Driven Development, con Claude Code, Cursor y GitHub Copilot.
-`;
+"""
