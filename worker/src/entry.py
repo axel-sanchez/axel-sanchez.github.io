@@ -198,7 +198,7 @@ class Default(WorkerEntrypoint):
             print("cv", err)
             return reply_json({"error": "unavailable"}, 503)
 
-        providers = [("backup", ask_backup)]
+        providers = [("gemini", ask_gemini), ("backup", ask_backup)]
         for source, ask in providers:
             if source == "gemini" and not getattr(env, "GEMINI_API_KEY", None):
                 continue
